@@ -8,10 +8,10 @@
 <!-- Open Graph (WhatsApp, LINE, Facebook) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thai Qian Hu">
-<meta property="og:url" content="https://tqh-fish-catalog.github.io/thai-qianhu-GAC/">
+<meta property="og:url" content="https://tqh-fish-catalog.github.io/thai-qianhu-E135/">
 <meta property="og:title" content="Thai Qian Hu · Ornamental Fish Export Catalog">
 <meta property="og:description" content="Hand-selected ornamental fish from Thailand. Browse available stock, photos, and build your order list.">
-<meta property="og:image" content="https://tqh-fish-catalog.github.io/thai-qianhu-GAC/og-image-2.png">
+<meta property="og:image" content="https://tqh-fish-catalog.github.io/thai-qianhu-E135/og-image-2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thai Qian Hu · Ornamental Fish Export Catalog">
 <meta name="twitter:description" content="Hand-selected ornamental fish from Thailand. Browse available stock, photos, and build your order list.">
-<meta name="twitter:image" content="https://tqh-fish-catalog.github.io/thai-qianhu-GAC/og-image-2.png">
+<meta name="twitter:image" content="https://tqh-fish-catalog.github.io/thai-qianhu-E135/og-image-2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -351,6 +351,11 @@ $("#ml").addEventListener("click",e=>{if(e.target.id==="ml")e.target.close()});
    ใส่รหัสตัวแทนถูกต้อง -> โหลด prices.json แล้วแสดง Price / Pack บนการ์ด
    เพิ่ม/ลดรหัสได้ที่นี่ (ไม่สนตัวพิมพ์เล็ก-ใหญ่)                           */
 const PARTNER_CODES=["GAC01","WCB01","E0278","E0135"];
+/* true = โชว์ราคาให้ทุกคนเห็นเลยโดยไม่ต้องใส่รหัส (ซ่อนปุ่ม Partner Price) ; false = กลับเป็นแบบต้องใส่รหัส */
+const ALWAYS_SHOW_PRICES=true;
+async function openPrices(){
+  try{const r=await fetch("prices.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;loadPriceMaps(await r.json())}catch(e){return false}
+  DEALER="OPEN";$("#pbtn").style.display="none";render();return true}
 let DEALER=null,PRICES=null,PF=new Map(),PD=new Map();
 function loadPriceMaps(j){
   PRICES=j;PF=new Map();PD=new Map();
@@ -394,8 +399,9 @@ function showTemplateBtn(){
   const want=new URLSearchParams(location.search).get("lot");
   if(want)want.split(",").forEach(w=>{const m=CATALOG.find(l=>l.folder.toLowerCase()===w.trim().toLowerCase());if(m)selCats.add(m.folder)});
   render();
-  let saved=null;try{saved=sessionStorage.getItem("dealer")}catch(e){}
-  if(saved)await unlock(saved,true);
+  if(ALWAYS_SHOW_PRICES)await openPrices();
+  else{let saved=null;try{saved=sessionStorage.getItem("dealer")}catch(e){}
+  if(saved)await unlock(saved,true)}
   if(new URLSearchParams(location.search).get("template")==="1")showTemplateBtn()})();
 </script>
 </body>
