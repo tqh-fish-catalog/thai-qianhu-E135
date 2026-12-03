@@ -2,7 +2,11 @@
   "defaults": {
     "PKHM FANCY BETTA_MALE (A)": { "price": 12.50, "pack": 360 },
     "KCT BLACK BUTTERFLY BETTA_MALE(K)": { "price": 25.00, "pack": 360 },
-    "VT- BLACKE LIGHT BETTA_MALE (V)": { "price": 15.00, "pack": 360 }
+    "VT- BLACKE LIGHT BETTA_MALE (V)": { "price": 15.00, "pack": 360 },
+    "PKHM STAR DUST_MALE (SD)": { "price": 25.00, "pack": 360 },
+    "PKHM BLUE RIM GRADE A_MALE (R)": { "price": 15.00, "pack": 360 },
+    "HM-FEATHER TAILBETTA_MALE (HF)": { "price": 12.00, "pack": 360 },
+    "PKHM THAI FLAG BETTA_MALE (TH)": { "price": 18.00, "pack": 360 }
   },
   "fish": {}
 }
